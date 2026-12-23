@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-color: #F7F6F2;
+    color: #203532;
+}
+
+h1 {
+    text-align: center;
+    font-size: 80px;
+}
+h2 {
+    text-align: center;
+    font-size: 55px;
+}
+h3 {
+    text-align: center;
+    font-size: 35px;
+}
+
+p {
+    font-size: 18px;
+}
+
+#home p {
+    font-size: 25px;
+    padding-top: 20px;
+}
+
+#home-content {
+    width: 72%;
+    margin: 0 auto;
+    height: 680px;
+}
+
+nav {
+    background-color: #176B65;
+    padding: 10px 0;
+    height: 50px;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: left;
+    padding-left: 25px;
+}
+
+nav ul li {
+    margin: 12px 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+#new-button {
+    background-color: #F7F6F2;
+    color: #176B65;
+    font-size: 20px;
+    padding: 7px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    position: absolute;
+    top: 16px;
+    right: 15px;
+    border: none;
+}
+
+.input-search {
+    font-size: 18px;
+    padding: 8px;
+    margin: 10px 0;
+    width: 50%;
+}
+
+.input-photo {
+    font-size: 18px;
+    padding: 8px;
+    margin: 10px 0;
+    width: 50%;
+}
+
+#newphoto button {
+    width: 50%;
+}
+
+.button-primary {
+    background-color: #176B65;
+    color: white;
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.select {
+    font-size: 18px;
+    padding: 8px;
+    margin: 10px 0;
+    width: 50%;
+}

@@ -1,0 +1,115 @@
+<html>
+    <head>
+        <title>Jovanov Vakantie Website</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('albums')">Mijn albums</a></li>
+                <li><a href="#" onclick="showPage('moments')">Momenten</a></li>
+                <li><a href="#" onclick="showPage('activities')">Activiteiten</a></li>
+                <li><a href="#" onclick="showPage('locaties')">Locaties</a></li>
+                <li><a href="#" onclick="showPage('favorieten')">Favorieten</a></li>
+            </ul>
+            <button id="new-button" onclick="showPage('newphoto')">+ Nieuw</button>
+        </nav>
+        <section class = "pages" id = "home">
+        <div id="home-content">
+        <h1>De vakantieherinneringen van Jovanov het gezin</h1>
+        <p>Welkom op de website waar de mooiste vakantiefoto's van Jovanov het gezin staan verzameld. Zoek je herinneringen per jaar, seizoen, persoon of locatie, en voeg nieuwe fotos toe.</p>
+        </div>
+        <div id="recommended fotos">
+            <h3>Foto's van de dag</h3>
+            <div id="photo-gallery-recommended"></div>
+                <img src="" alt="Foto van de dag">
+                <p id = "photo-caption-1"></p>
+                <img src="" alt="Foto van de dag">
+                <p id = "photo-caption-2"></p>
+                <img src="" alt="Foto van de dag">
+                <p id = "photo-caption-3"></p>
+            </div>
+        </section>
+        <section class="pages" id="albums">
+            <h2>Al je foto albums op een plek</h2>
+            <h3>Bekijk hier al je albums</h3>
+            <div id="photo-gallery-albums"></div>
+                <p id="albums-caption"></p>
+                <button class="button-primary">Maak een nieuw album</button>
+            </div>
+        </section>
+        <section class="pages" id="moments">
+            <h2>Momenten van Jovanov het gezin</h2>
+            <p>Kies hier het jaar en het seizoen om de bijbehorende momenten te bekijken.</p>
+            <select id="year-select" class="select">
+                <option value="2027">2027</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+                <option value="2014">2014</option>
+                <option value="2013">2013</option>
+                <option value="2012">2012</option>
+                <option value="2011">2011</option>
+                <option value="2010">2010</option>
+            </select>
+            <select id="season-select" class="select">
+                <option value="spring">Lente</option>
+                <option value="summer">Zomer</option>
+                <option value="autumn">Herfst</option>
+                <option value="winter">Winter</option>
+            </select>
+            <div id="photo-gallery-moments"></div>
+                <p id="moments-caption"></p>
+            </div>
+        </section>
+        <section class="pages" id="activities">
+            <h2>De leukste activiteiten van Jovanov het gezin</h2>
+            <input type="text" id="activity-search" class="input-search" placeholder="Zoek activiteiten... (bijv waterskiën)">
+            <div id="activities-gallery"></div>
+                <p id="activities-caption"></p>
+            </div>
+        </section>
+        <section class="pages" id="locaties">
+            <h2>Jovanov het gezin is op veel plekken geweest</h2>
+            <input type="text" id="location-search" class="input-search" placeholder="Zoek locaties... (bijv Skopje)">
+            <div id="locations-gallery"></div>
+                <p id="locations-caption"></p>
+            </div>
+        </section>
+        <section class="pages" id="favorieten">
+            <h2>Mijn favorieten</h2>
+            <p>Bekijk hier je favoriete foto's van jovanov het gezin.</p>
+            <div id="favorites-gallery"></div>
+                <p id="favorites-caption"></p>
+            </div>
+        </section>
+        <section class="pages" id="newphoto">
+            <h2>Nieuwe foto toevoegen</h2>
+            <p>Voeg hier een nieuwe foto toe aan de galerij.</p>
+            <input type="file" id="new-photo" class="input-photo" accept="image/*">
+            <input type="text" id="new-photo-caption" class="input-photo" placeholder="Voer een bijschrift in">
+            <input type="text" id="new-photo-location" class="input-photo" placeholder="Voer hier de locatie van de foto in">
+            <input type="text" id="new-photo-activity" class="input-photo" placeholder="Voer hier de activiteit van de foto in">
+            <input type="text" id="new-photo-date" class="input-photo" placeholder="Voer hier de datum van de foto in">
+            <button id="add-photo-button" class="button-primary">Foto toevoegen</button>
+        </section>
+        </div>
+    </body>
+    <footer>
+        <p>&copy; Website gemaakt door Daniel Jovanov</p>
+        <p>Wilt u iets aanpassen aan uw website, stuur dan een email naar hjovanov679@gmail.com</p>
+    </footer>
+</html>
