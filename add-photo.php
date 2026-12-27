@@ -10,7 +10,7 @@ $photoData = [
     'caption' => $caption,
     'location' => $location,
     'activity' => $activity,
-    'taken_At' => $date
+    'taken_at' => $date
 ];
 
 function uploadPhoto($file) {
@@ -40,14 +40,14 @@ function uploadPhoto($file) {
         exit;
     }
 
-    $extentions = [
+    $extensions = [
         'image/jpeg' => 'jpg',
         'image/png' => 'png',
         'image/gif' => 'gif',
         'image/webp' => 'webp'
     ];
 
-    $filename = bin2hex(random_bytes(16)) . '.' . $extentions[$mimeType];
+    $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mimeType];
 
     $path = "originals/" . $filename;
 
