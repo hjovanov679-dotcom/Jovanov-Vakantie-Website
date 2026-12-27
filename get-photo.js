@@ -33,7 +33,7 @@ function filterPhotosByDate(selectedYear, selectedSeason) {
         'year': selectedYear,
         'season': selectedSeason
     }
-    const response = fetch('./get-photo', {
+    const response = fetch('./get-photo.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -65,7 +65,7 @@ function filterPhotosByActivity(activity) {
     const activityData = {
         'activity': activity
     }
-    const response = fetch('./get-photo', {
+    const response = fetch('./get-photo.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -92,12 +92,12 @@ function filterPhotosByActivity(activity) {
 }
 
 function filterPhotosByLocation(location) {
-    const locationGallery = document.getElementById("location-gallery");
+    const locationGallery = document.getElementById("locations-gallery");
     locationGallery.innerHTML = "";
     const locationData = {
         'location': location
     }
-    const response = fetch('./get-photo', {
+    const response = fetch('./get-photo.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
