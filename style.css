@@ -116,7 +116,7 @@ nav ul li a:hover {
 @media screen and (max-width: 1024px) {
     #photo-gallery-moments,
     #activities-gallery,
-    #location-gallery,
+    #locations-gallery,
     #favorites-gallery {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
