@@ -1,5 +1,6 @@
 function showPage(pageId) {
     const pages = document.querySelectorAll("section");
+    const updateMessage = document.getElementById('update-message');
     pages.forEach(page => {
         page.style.display = "none";
     });
@@ -39,6 +40,7 @@ newPhotoButton.addEventListener("click", async function() {
         const result = await response.json();
         if (result.error) {
             alert("Er is een fout opgetreden bij het toevoegen van de foto: " + result.error);
+            updateMessage.textContent = 'Er is een fout opgetreden.';
             return;
         }
 
