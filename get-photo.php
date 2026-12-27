@@ -1,0 +1,139 @@
+<?php
+
+$data = json_decode(file_get_contents('php://input'), true);
+$db_name = getenv('DB_NAME');
+$db_host = getenv('DB_HOST');
+$db_user = getenv('DB_USER');
+$db_password = getenv('DB_PASSWORD');
+$db_port = getenv('DB_PORT');
+
+function getPhotosSeason($year, $season) {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+    $photos = [];
+
+    if ($season === 'spring') {
+        $start_date = "$year-03-21";
+        $end_date = "$year-06-20";
+    }
+    elseif ($season === 'summer') {
+        $start_date = "$year-06-21";
+        $end_date = "$year-09-22";
+    }
+    elseif ($season === 'autumn') {
+        $start_date = "$year-09-23";
+        $end_date = "$year-12-20";
+    }
+    elseif ($season === 'winter') {
+        $start_date = "$year-12-21";
+        $end_date = ($year + 1) . "-03-20";
+    }
+
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+
+    try {
+        $pdo = new PDO($dsn, $db_user, $db_password);
+        $stmt = $pdo->prepare('SELECT * FROM photos WHERE taken_at >= :start_date AND taken_at < :end_date');
+        $stmt->execute(['start_date' => $start_date, 'end_date' => $end_date]);
+        $photos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($photos as &$photo) {
+            $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+            $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+        }
+        return $photos;
+    } catch (PDOException $e) {
+        throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+}
+
+function getPhotoActivity($activity) {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+    $photos = [];
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+
+    try {
+        $pdo = new PDO($dsn, $db_user, $db_password);
+        $stmt = $pdo->prepare('SELECT * FROM photos WHERE activity ILIKE :activity');
+        $stmt->execute(['activity' => '%'. $activity . '%']);
+        $photos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($photos as &$photo) {
+            $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+            $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+        }
+        return $photos;
+    } catch (PDOException $e) {
+    throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+}
+
+function getPhotoLocation($location) {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+    $photos = [];
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+
+    try {
+        $pdo = new PDO($dsn, $db_user, $db_password);
+        $stmt = $pdo->prepare('SELECT * FROM photos WHERE location ILIKE :location');
+        $stmt->execute(['location' => '%'. $location . '%']);
+        $photos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($photos as &$photo) {
+            $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+            $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+        }
+        return $photos;
+    } catch (PDOException $e) {
+        throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+}
+
+function generateSignedUrl($filePath, $expiry = 3600) {
+    $supabase_url = getenv("SUPABASE_URL");
+    $supabase_publishable_key = getenv("SUPABASE_PUBLISHABLE_KEY");
+    $supabase_secret_key = getenv("SUPABASE_SECRET_KEY");
+    $bucket = getenv("SUPABASE_BUCKET");
+
+    $storage_url = $supabase_url . "/storage/v1";
+
+    $encoded_path = implode('/', array_map('rawurlencode', explode('/', $filePath)));
+
+    $endpoint = $storage_url . "/object/sign/" . rawurlencode($bucket) . "/" . $encoded_path;
+
+    $curl = curl_init($endpoint);
+
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POSTFIELDS => json_encode(['expiry' => $expiry]),
+        CURLOPT_HTTPHEADER => [
+            "apikey: $supabase_secret_key",
+            "Content-Type: application/json"
+        ],
+
+    ]);
+    $response = curl_exec($curl);
+    curl_close($curl);
+
+    if ($response === false) {
+        throw new Exception('Failed to generate signed URL.');
+    }
+    $data = json_decode($response, true);
+    return $storage_url . $data['signedURL'];
+}
+
+if (isset($data['year']) && isset($data['season'])) {
+    $year = $data['year'];
+    $season = $data['season'];
+    $photos = getPhotosSeason($year, $season);
+    echo json_encode($photos);
+}
+
+if (isset($data['activity'])) {
+    $activity = $data['activity'];
+    $photos = getPhotoActivity($activity);
+    echo json_encode($photos);
+}
+
+if (isset($data['location'])) {
+    $location = $data['location'];
+    $photos = getPhotoLocation($location);
+    echo json_encode($photos);
+}
