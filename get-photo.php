@@ -102,7 +102,7 @@ function generateSignedUrl($filePath, $expiry = 3600) {
     curl_setopt_array($curl, [
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POSTFIELDS => json_encode(['expiry' => $expiry]),
+        CURLOPT_POSTFIELDS => json_encode(['expiresIn' => $expiry]),
         CURLOPT_HTTPHEADER => [
             "apikey: $supabase_secret_key",
             "Content-Type: application/json"
