@@ -1,13 +1,12 @@
 function showPage(pageId) {
     const pages = document.querySelectorAll("section");
-    const updateMessage = document.getElementById('update-message');
     pages.forEach(page => {
         page.style.display = "none";
     });
     document.getElementById(pageId).style.display = "block";
 }
 showPage("home");
-
+const updateMessage = document.getElementById('upload-message');
 const newPhotoButton = document.getElementById("add-photo-button");
 const photoCaptionSpan = document.getElementById("new-photo-caption");
 const photoLocationSpan = document.getElementById("new-photo-location");
