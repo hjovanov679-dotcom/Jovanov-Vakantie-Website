@@ -10,13 +10,13 @@ showPage("home");
 const newPhotoButton = document.getElementById("add-photo-button");
 const photoCaptionSpan = document.getElementById("new-photo-caption");
 const photoLocationSpan = document.getElementById("new-photo-location");
-const newPhotoAcitivty = document.getElementById("new-photo-activity");
+const newPhotoActitivty = document.getElementById("new-photo-activity");
 const newPhotoDate = document.getElementById("new-photo-date");
 
 newPhotoButton.addEventListener("click", async function() {
     const caption = photoCaptionSpan.value
     const location = photoLocationSpan.value
-    const activity = newPhotoAcitivty.value
+    const activity = newPhotoActitivty.value
     const date = newPhotoDate.value
     const file = document.getElementById("new-photo-file").files[0];
     
@@ -45,7 +45,7 @@ newPhotoButton.addEventListener("click", async function() {
         alert("Foto succesvol toegevoegd!");
         photoCaptionSpan.value = "";
         photoLocationSpan.value = "";
-        newPhotoAcitivty.value = "";
+        newPhotoActitivty.value = "";
         newPhotoDate.value = "";
     }
 });
