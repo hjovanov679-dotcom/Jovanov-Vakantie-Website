@@ -49,6 +49,7 @@ function uploadPhoto($file) {
 
     $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mimeType];
 
+    global $path;
     $path = "originals/" . $filename;
 
     $endpoint = $supabase_url . "/storage/v1/object/" . $supabase_bucket . "/" . $path;
@@ -116,7 +117,7 @@ function uploadPhoto($file) {
         echo json_encode(["error" => "Failed to upload file to Supabase."]);
         exit;
     }
-
+    global $path_thumbnail;
     $path_thumbnail = "thumbnails/" . pathinfo($filename, PATHINFO_FILENAME) . ".webp";
     $endpoint_thumbnail = $supabase_url . "/storage/v1/object/" . $supabase_bucket . "/" . $path_thumbnail;
 
@@ -171,8 +172,8 @@ function uploadPhotoData(array $photoData) {
         'location' => $photoData['location'],
         'activity' => $photoData['activity'],
         'taken_at' => $photoData['taken_at'],
-        'file_path_original' => $GLOBALS['originalUrl'],
-        'file_path_thumbnail' => $GLOBALS['thumbnailUrl']
+        'file_path_original' => $path,
+        'file_path_thumbnail' => $path_thumbnail
     ]);
 
     return json_encode(['ok' => true]);
