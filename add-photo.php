@@ -161,7 +161,7 @@ function uploadPhotoData(array $photoData) {
         exit;
     }
 
-    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name";
 
     $db = new PDO($dsn, $db_user, $db_password);
 
