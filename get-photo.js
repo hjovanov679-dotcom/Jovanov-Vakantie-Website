@@ -4,6 +4,10 @@ const seasonSelect = document.getElementById("season-select");
 const activitySearch = document.getElementById("activity-search");
 const locationSearch = document.getElementById("location-search");
 
+const originalPhotoContainer = document.createElement('div');
+originalPhotoContainer.id = 'original-photo-container';
+document.body.appendChild(originalPhotoContainer);
+
 yearSelect.addEventListener("change", function() {
     const selectedYear = yearSelect.value;
     const selectedSeason = seasonSelect.value;
@@ -49,12 +53,10 @@ function filterPhotosByDate(selectedYear, selectedSeason) {
                     const caption = document.createElement('p');
                     caption.textContent = photo.caption || '';
                     image.src = photo.signed_url_thumbnail;
-                    const favoriteButton = document.createElement('button');
-                    favoriteButton.textContent = 'Favorite';
                     photoElement.appendChild(image);
                     photoElement.appendChild(caption);
-                    photoElement.appendChild(favoriteButton);
                     photoGalleryMoments.appendChild(photoElement);
+                    showOriginalPhoto(photo, photoElement);
                 })
             })
 }
@@ -79,14 +81,12 @@ function filterPhotosByActivity(activity) {
                     photoElement.className = 'photo-element';
                     const image = document.createElement('img');
                     const caption = document.createElement('p');
-                    const favoriteButton = document.createElement('button');
-                    favoriteButton.textContent = 'Favorite';
                     caption.textContent = photo.caption || '';
                     image.src = photo.signed_url_thumbnail;
                     photoElement.appendChild(image);
                     photoElement.appendChild(caption);
-                    photoElement.appendChild(favoriteButton);
                     activitiesGallery.appendChild(photoElement);
+                    showOriginalPhoto(photo, photoElement);
                 })
             })
 }
@@ -111,16 +111,60 @@ function filterPhotosByLocation(location) {
                     photoElement.className = 'photo-element';
                     const image = document.createElement('img');
                     const caption = document.createElement('p');
-                    const favoriteButton = document.createElement('button');
-                    favoriteButton.textContent = 'Favorite';
                     caption.textContent = photo.caption || '';
                     image.src = photo.signed_url_thumbnail;
                     photoElement.appendChild(image);
                     photoElement.appendChild(caption);
-                    photoElement.appendChild(favoriteButton);
                     locationGallery.appendChild(photoElement);
+                    showOriginalPhoto(photo, photoElement);
                 })
             })
 }
 
-    
+function showOriginalPhoto(photo, photoElement) {
+    photoElement.addEventListener('click', () => {
+        const originalUrl = photo.signed_url_original;
+        originalPhotoContainer.style.display = 'grid';
+        const originalImage = document.createElement('img');
+        originalImage.src = originalUrl;
+        originalImage.alt = photo.caption || '';
+        originalPhotoContainer.appendChild(originalImage);
+        const favoriteButton = document.createElement('button');
+        favoriteButton.textContent = 'Favorite';
+        favoriteButton.addEventListener('click', () => {
+            const response = fetch('./edit-photo.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    photo_id: photo.id,
+                    action: 'favorite'
+                })
+            });
+        });
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Delete';
+        deleteButton.addEventListener('click', () => {
+            const response = fetch('./edit-photo.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    photo_id: photo.id,
+                    action: 'delete'
+                })
+            });
+        });
+        const closeButton = document.createElement('button');
+        closeButton.textContent = 'Close';
+        closeButton.addEventListener('click', () => {
+            originalPhotoContainer.style.display = 'none';
+            originalPhotoContainer.innerHTML = '';
+        });
+        originalPhotoContainer.appendChild(closeButton);
+        originalPhotoContainer.appendChild(deleteButton);
+        originalPhotoContainer.appendChild(favoriteButton);
+    });
+}
