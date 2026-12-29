@@ -161,6 +161,7 @@ function showOriginalPhoto(photo, photoElement) {
         });
         const closeButton = document.createElement('button');
         closeButton.textContent = 'Close';
+        closeButton.className = 'button-primary photo-close';
         closeButton.addEventListener('click', () => {
             originalPhotoContainer.style.display = 'none';
             originalPhotoContainer.innerHTML = '';
