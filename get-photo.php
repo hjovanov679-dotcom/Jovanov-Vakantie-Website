@@ -156,3 +156,8 @@ if (isset($data['location'])) {
     $photos = getPhotoLocation($location);
     echo json_encode($photos);
 }
+
+if (isset($data['all'])) {
+    $photos = getPhotoAll();
+    echo json_encode($photos);
+}
