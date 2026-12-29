@@ -160,7 +160,8 @@ function showOriginalPhoto(photo, photoElement) {
                     action: 'delete'
                 })
             });
-            if (response.success) {
+            result = response.json();
+            if (result.success) {
                 alert('Photo deleted successfully');
             } else {
                 alert('Er is een fout opgetreden');
