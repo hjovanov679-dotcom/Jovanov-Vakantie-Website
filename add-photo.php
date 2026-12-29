@@ -51,7 +51,7 @@ function uploadPhoto($file) {
 
     $path = "originals/" . $filename;
 
-    $endpoint = $supabase_url . "/storage/v1/object/" . $supabase_bucket . "/" . $path;
+    $endpoint = $supabase_url . "/storage/v1/object/" . rawurlencode($supabase_bucket) . "/" . $path;
 
     //thumbnail photo generation
     function generateThumbnail($file) {
@@ -118,7 +118,7 @@ function uploadPhoto($file) {
     }
 
     $path_thumbnail = "thumbnails/" . pathinfo($filename, PATHINFO_FILENAME) . ".webp";
-    $endpoint_thumbnail = $supabase_url . "/storage/v1/object/" . $supabase_bucket . "/" . $path_thumbnail;
+    $endpoint_thumbnail = $supabase_url . "/storage/v1/object/" . rawurlencode($supabase_bucket) . "/" . $path_thumbnail;
 
     $curl_thumbnail = curl_init($endpoint_thumbnail);
 
