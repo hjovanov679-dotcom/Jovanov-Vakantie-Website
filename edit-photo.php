@@ -7,7 +7,7 @@ $action = $data['action'];
 function editPhoto($photo_id, $action) {
     $db_host = getenv('DB_HOST');
     $db_user = getenv('DB_USER');
-    $db_password = getenv('DB_PASS');
+    $db_password = getenv('DB_PASSWORD');
     $db_name = getenv('DB_NAME');
     $db_port = getenv('DB_PORT');
 
