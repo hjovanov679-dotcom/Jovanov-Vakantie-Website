@@ -158,6 +158,9 @@ function showOriginalPhoto(photo, photoElement) {
                     action: 'delete'
                 })
             });
+            originalPhotoContainer.style.display = 'none';
+            originalPhotoContainer.innerHTML = '';
+            alert ('Photo deleted successfully');
         });
         const closeButton = document.createElement('button');
         closeButton.textContent = 'Close';
