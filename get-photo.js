@@ -131,6 +131,7 @@ function showOriginalPhoto(photo, photoElement) {
         originalPhotoContainer.appendChild(originalImage);
         const favoriteButton = document.createElement('button');
         favoriteButton.textContent = 'Favorite';
+        favoriteButton.className = 'button-primary favorite-button';
         favoriteButton.addEventListener('click', () => {
             const response = fetch('./edit-photo.php', {
                 method: 'POST',
@@ -145,6 +146,7 @@ function showOriginalPhoto(photo, photoElement) {
         });
         const deleteButton = document.createElement('button');
         deleteButton.textContent = 'Delete';
+        deleteButton.className = 'button-primary delete-button';
         deleteButton.addEventListener('click', () => {
             const response = fetch('./edit-photo.php', {
                 method: 'POST',
