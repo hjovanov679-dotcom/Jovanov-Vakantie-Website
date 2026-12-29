@@ -85,6 +85,25 @@ function getPhotoLocation($location) {
     }
 }
 
+function getPhotoAll() {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+    $photos = [];
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+
+    try {
+        $db = new PDO($dsn, $db_user, $db_password);
+        $query = $db->query('SELECT * FROM photos');
+        $photos = $query->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+    foreach ($photos as &$photo) {
+        $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+        $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+    }
+    return $photos;
+}
+
 function generateSignedUrl($filePath, $expiry = 3600) {
     $supabase_url = getenv("SUPABASE_URL");
     $supabase_publishable_key = getenv("SUPABASE_PUBLISHABLE_KEY");
