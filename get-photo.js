@@ -148,6 +148,8 @@ function showOriginalPhoto(photo, photoElement) {
         deleteButton.textContent = 'Delete';
         deleteButton.className = 'button-primary delete-button';
         deleteButton.addEventListener('click', () => {
+            originalPhotoContainer.style.display = 'none';
+            originalPhotoContainer.innerHTML = '';
             const response = fetch('./edit-photo.php', {
                 method: 'POST',
                 headers: {
@@ -158,9 +160,11 @@ function showOriginalPhoto(photo, photoElement) {
                     action: 'delete'
                 })
             });
-            originalPhotoContainer.style.display = 'none';
-            originalPhotoContainer.innerHTML = '';
-            alert('Photo deleted successfully');
+            if (response.success) {
+                alert('Photo deleted successfully');
+            } else {
+                alert('Er is een fout opgetreden);
+            };
         });
         const closeButton = document.createElement('button');
         closeButton.textContent = 'Close';
