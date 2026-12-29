@@ -163,7 +163,7 @@ function showOriginalPhoto(photo, photoElement) {
             if (response.success) {
                 alert('Photo deleted successfully');
             } else {
-                alert('Er is een fout opgetreden);
+                alert('Er is een fout opgetreden');
             };
         });
         const closeButton = document.createElement('button');
