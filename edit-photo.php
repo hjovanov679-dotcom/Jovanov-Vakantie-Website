@@ -9,7 +9,7 @@ function editPhoto($photo_id, $action) {
     $db_user = getenv('DB_USER');
     $db_password = getenv('DB_PASS');
     $db_name = getenv('DB_NAME');
-    $port = getenv('DB_PORT');
+    $db_port = getenv('DB_PORT');
 
 
     $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
