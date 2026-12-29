@@ -3,6 +3,7 @@ const yearSelect = document.getElementById("year-select");
 const seasonSelect = document.getElementById("season-select");
 const activitySearch = document.getElementById("activity-search");
 const locationSearch = document.getElementById("location-search");
+const allPhotosButton = document.getElementById("all-photos-link");
 
 const originalPhotoContainer = document.createElement('div');
 originalPhotoContainer.id = 'original-photo-container';
@@ -28,6 +29,10 @@ activitySearch.addEventListener("input", function() {
 locationSearch.addEventListener("input", function() {
     const location = locationSearch.value;
     filterPhotosByLocation(location);
+});
+
+allPhotosButton.addEventListener("click", function() {
+    showAllPhotos();
 });
 
 function filterPhotosByDate(selectedYear, selectedSeason) {
@@ -120,6 +125,36 @@ function filterPhotosByLocation(location) {
                 })
             })
 }
+
+function showAllPhotos() {
+    const allPhotosGallery = document.getElementById("all-photos-gallery");
+    allPhotosGallery.innerHTML = '';
+    const all = {
+        'all': true
+    };
+    const response = fetch('./get-photo.php', {
+        method: 'POST',
+        headers: {
+            'content-type': 'application/json'
+        },
+        body: JSON.stringify(all)
+    });
+    response.then(response => response.json())
+            .then(data => {
+                data.forEach(photo => {
+                    const photoElement = document.createElement('div');
+                    photoElement.className = 'photo-element';
+                    const image = document.createElement('img');
+                    const caption = document.createElement('p');
+                    caption.textContent = photo.caption || '';
+                    image.src = photo.signed_url_thumbnail;
+                    photoElement.appendChild(image);
+                    photoElement.appendChild(caption);
+                    allPhotosGallery.appendChild(photoElement);
+                    showOriginalPhoto(photo, photoElement);
+                })
+            })
+};
 
 function showOriginalPhoto(photo, photoElement) {
     photoElement.addEventListener('click', () => {
