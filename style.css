@@ -147,7 +147,7 @@ nav ul li a:hover {
     column-gap: 12px;
 }
 
-#original-photo > img {
+#original-photo-container > img {
     grid-column: 1 / -1;
     grid-row: 2;
 
