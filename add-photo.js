@@ -135,6 +135,7 @@ function enableMobileLayout() {
     listelement6.onclick = () => {
       showPage('favorieten');
       showMenu(false);
+      filterFavoritePhotos();
     };
 
     listelement7.onclick = () => {
