@@ -52,10 +52,10 @@ function filterPhotosByDate(selectedYear, selectedSeason) {
         body: JSON.stringify(photoData)
     });
     response.then(res => res.json())
-        if (requestId != latestActivityRequest) {
-            return;
-        }
             .then(data => {
+                if (requestId != latestActivityRequest) {
+                    return;
+                }
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
                     photoElement.className = 'photo-element';
@@ -86,10 +86,10 @@ function filterPhotosByActivity(activity) {
         body: JSON.stringify(activityData)
     });
     response.then(response => response.json())
-        if (requestId != latestActivityRequest) {
-            return;
-        }
             .then(data => {
+                if (requestId != latestActivityRequest) {
+                    return;
+                }
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
                     photoElement.className = 'photo-element';
@@ -120,10 +120,10 @@ function filterPhotosByLocation(location) {
         body: JSON.stringify(locationData)
     });
     response.then(response => response.json())
-        if (requestId != latestActivityRequest) {
-            return;
-        }
             .then(data => {
+                if (requestId != latestActivityRequest) {
+                    return;
+                }
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
                     photoElement.className = 'photo-element';
@@ -154,10 +154,10 @@ function showAllPhotos() {
         body: JSON.stringify(all)
     });
     response.then(response => response.json())
-        if (requestId != latestActivityRequest) {
-            return;
-        }
             .then(data => {
+                if (requestId != latestActivityRequest) {
+                    return;
+                }
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
                     photoElement.className = 'photo-element';
