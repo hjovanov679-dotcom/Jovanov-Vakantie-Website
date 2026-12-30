@@ -137,8 +137,41 @@ function filterPhotosByLocation(location) {
                     showOriginalPhoto(photo, photoElement);
                 })
             })
-}
+};
 
+function filterFavoritePhotos() {
+    const favoriteGallery = document.getElementById('favorite-gallery');
+    favoriteGallery.innerHTML = "";
+    const favoriteData = {
+        'favorite': true
+    }
+    const response = fetch('./get-photo.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(favoriteData)
+    };
+    response.then(response => response.json())
+            .then(data => {
+                if (requestId != latestActivityRequest) {
+                    return;
+                }
+                data.forEach(photo => {
+                    const photoElement = document.createElement('div');
+                    photoElement.className = 'photo-element';
+                    const image = document.createElement('img');
+                    const caption = document.createElement('p');
+                    caption.textContent = photo.caption || '';
+                    image.src = photo.signed_url_thumbnail;
+                    photoElement.appendChild(image);
+                    photoElement.appendChild(caption);
+                    locationGallery.appendChild(photoElement);
+                    showOriginalPhoto(photo, photoElement);
+                })
+            })
+};
+            
 function showAllPhotos() {
     const allPhotosGallery = document.getElementById("all-photos-gallery");
     const requestId = ++latestActivityRequest;
