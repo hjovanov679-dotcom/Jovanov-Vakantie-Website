@@ -108,6 +108,23 @@ function getPhotoAll() {
     return $photos;
 }
 
+function getFavoritePhotos() {
+    global $db_host, $db_name, $db_port, $db_password, $db_user;
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+    try {
+        $db = new PDO($dsn, $db_user, $db_password);
+        $favoriteQuery = $db->query(SELECT * FROM photos WHERE favorite = true);
+        $photos = $favoriteQuery->fetchAll(PDO::FETCH_ASSOC);
+    } catch {
+        throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+    foreach($photos as $photo) {
+        $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original'];
+        $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail'];
+    }
+    return $photos;
+}
+
 function getRandomPhotos() {
     global $db_host, $db_port, $db_name, $db_user, $db_password;
     $photos = [];
