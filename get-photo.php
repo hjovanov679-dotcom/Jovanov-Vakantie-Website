@@ -180,6 +180,11 @@ if (isset($data['location'])) {
     echo json_encode($photos);
 }
 
+if (isset($data['all'])) {
+    $photos = getPhotoAll();
+    echo json_encode($photos);
+}
+
 function randomPhotos() {
     global $db_host, $db_port, $db_name, $db_user, $db_password;
 
