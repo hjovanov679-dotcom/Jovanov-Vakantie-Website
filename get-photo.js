@@ -37,6 +37,7 @@ allPhotosButton.addEventListener("click", function() {
 });
 
 function filterPhotosByDate(selectedYear, selectedSeason) {
+    const requestId = ++latestActivityRequest;
     const photoGalleryMoments = document.getElementById("photo-gallery-moments");
     photoGalleryMoments.innerHTML = "";
     const photoData = {
@@ -51,6 +52,9 @@ function filterPhotosByDate(selectedYear, selectedSeason) {
         body: JSON.stringify(photoData)
     });
     response.then(res => res.json())
+        if (requestId != latestActivityRequest) {
+            return;
+        }
             .then(data => {
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
@@ -68,6 +72,7 @@ function filterPhotosByDate(selectedYear, selectedSeason) {
 }
 
 function filterPhotosByActivity(activity) {
+    const requestId = ++latestActivityRequest;    
     const activitiesGallery = document.getElementById("activities-gallery");
     activitiesGallery.innerHTML = "";
     const activityData = {
@@ -81,6 +86,9 @@ function filterPhotosByActivity(activity) {
         body: JSON.stringify(activityData)
     });
     response.then(response => response.json())
+        if (requestId != latestActivityRequest) {
+            return;
+        }
             .then(data => {
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
@@ -98,6 +106,7 @@ function filterPhotosByActivity(activity) {
 }
 
 function filterPhotosByLocation(location) {
+    const requestId = ++latestActivityRequest;        
     const locationGallery = document.getElementById("locations-gallery");
     locationGallery.innerHTML = "";
     const locationData = {
@@ -111,6 +120,9 @@ function filterPhotosByLocation(location) {
         body: JSON.stringify(locationData)
     });
     response.then(response => response.json())
+        if (requestId != latestActivityRequest) {
+            return;
+        }
             .then(data => {
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
@@ -129,6 +141,7 @@ function filterPhotosByLocation(location) {
 
 function showAllPhotos() {
     const allPhotosGallery = document.getElementById("all-photos-gallery");
+    const requestId = ++latestActivityRequest;
     allPhotosGallery.innerHTML = '';
     const all = {
         'all': true
@@ -141,6 +154,9 @@ function showAllPhotos() {
         body: JSON.stringify(all)
     });
     response.then(response => response.json())
+        if (requestId != latestActivityRequest) {
+            return;
+        }
             .then(data => {
                 data.forEach(photo => {
                     const photoElement = document.createElement('div');
