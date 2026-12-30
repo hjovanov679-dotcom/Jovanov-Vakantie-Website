@@ -202,6 +202,11 @@ if (isset($data['all'])) {
     echo json_encode($photos);
 }
 
+if (isset($data['favorite'])) {
+    $photos = getFavoritePhotos();
+    echo json_encode($photos);
+}
+
 function randomPhotos() {
     global $db_host, $db_port, $db_name, $db_user, $db_password;
 
