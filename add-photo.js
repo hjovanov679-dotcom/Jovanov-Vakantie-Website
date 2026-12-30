@@ -114,6 +114,7 @@ function enableMobileLayout() {
     listelement2.onclick = () => {
       showPage('all-photos');
       showMenu(false);
+      showAllPhotos();
     };
 
     listelement3.onclick = () => {
