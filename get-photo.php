@@ -7,6 +7,10 @@ $db_user = getenv('DB_USER');
 $db_password = getenv('DB_PASSWORD');
 $db_port = getenv('DB_PORT');
 
+date_default_timezone_set('Europe/Amsterdam');
+global $today;
+$today = date('Y-m-d');
+
 function getPhotosSeason($year, $season) {
     global $db_host, $db_port, $db_name, $db_user, $db_password;
     $photos = [];
@@ -104,6 +108,25 @@ function getPhotoAll() {
     return $photos;
 }
 
+function getRandomPhotos() {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+    $photos = [];
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+    
+    try {
+        $db = new PDO($dsn, $db_user, $db_password);
+        $query = $db->query('SELECT * FROM photos ORDER BY RANDOM() LIMIT 3;');
+        $photos = $query->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        throw new Exception('Failed to connect to the database: ' . $e->getMessage());
+    }
+    foreach ($photos as &$photo) {
+        $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+        $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+    }
+    return $photos;
+}
+
 function generateSignedUrl($filePath, $expiry = 3600) {
     $supabase_url = getenv("SUPABASE_URL");
     $supabase_publishable_key = getenv("SUPABASE_PUBLISHABLE_KEY");
@@ -157,7 +180,48 @@ if (isset($data['location'])) {
     echo json_encode($photos);
 }
 
-if (isset($data['all'])) {
-    $photos = getPhotoAll();
+function randomPhotos() {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+    try {
+        $db = new PDO($dsn, $db_user, $db_password);
+        $randomQuery = $db->query('SELECT * FROM photos ORDER BY random() LIMIT 3');
+        $photos = $randomQuery->fetchAll(PDO::FETCH_ASSOC);
+        return $photos;
+    } catch (PDOException $e) {
+        throw new Exception('Database error: ' . $e->getMessage());
+    }
+}
+
+function getDailyPhotos($today) {
+    global $db_host, $db_port, $db_name, $db_user, $db_password;
+
+    $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
+    try {
+        $db = new PDO($dsn, $db_user, $db_password);
+        $stmt = $db->prepare('SELECT * FROM daily_photos JOIN photos ON daily_photos.photo_id = photos.id WHERE selection_date = :today');
+        $stmt->execute(['today' => $today]);
+        $photos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if (empty($photos)) {
+            $photos = randomPhotos();
+            $stmt = $db->prepare('INSERT INTO daily_photos (photo_id, selection_date) VALUES (:photo_id, :selection_date)');
+            foreach ($photos as $photo) {
+                $stmt->execute(['photo_id' => $photo['id'], 'selection_date' => $today]);
+            }
+        }
+        foreach ($photos as &$photo) {
+            $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+            $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
+        }
+        return $photos;
+    } catch (PDOException $e) {
+        throw new Exception('Database error: ' . $e->getMessage());
+    }
+}
+
+if (isset($data['update'])) {
+    $today = date('Y-m-d');
+    $photos = getDailyPhotos($today);
     echo json_encode($photos);
 }
