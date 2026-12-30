@@ -5,6 +5,7 @@ const activitySearch = document.getElementById("activity-search");
 const locationSearch = document.getElementById("location-search");
 const allPhotosButton = document.getElementById("all-photos-link");
 let latestActivityRequest = 0;
+const favoriteButton = document.getElementById("favorite-link");
 
 const originalPhotoContainer = document.createElement('div');
 originalPhotoContainer.id = 'original-photo-container';
@@ -34,6 +35,9 @@ locationSearch.addEventListener("input", function() {
 
 allPhotosButton.addEventListener("click", function() {
     showAllPhotos();
+});
+favoriteButton.addEventListener("click", function() {
+    filterFavoritePhotos();
 });
 
 function filterPhotosByDate(selectedYear, selectedSeason) {
