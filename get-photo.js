@@ -144,6 +144,7 @@ function filterPhotosByLocation(location) {
 };
 
 function filterFavoritePhotos() {
+    const requestId = ++latestActivityRequest;        
     const favoriteGallery = document.getElementById('favorites-gallery');
     favoriteGallery.innerHTML = "";
     const favoriteData = {
