@@ -118,7 +118,7 @@ function getFavoritePhotos() {
     } catch (PDOException $e) {
         throw new Exception('Failed to connect to the database: ' . $e->getMessage());
     }
-    foreach($photos as $photo) {
+    foreach($photos as &$photo) {
         $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
         $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
     }
