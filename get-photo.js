@@ -170,7 +170,7 @@ function filterFavoritePhotos() {
                     image.src = photo.signed_url_thumbnail;
                     photoElement.appendChild(image);
                     photoElement.appendChild(caption);
-                    locationGallery.appendChild(photoElement);
+                    favoriteGallery.appendChild(photoElement);
                     showOriginalPhoto(photo, photoElement);
                 })
             })
