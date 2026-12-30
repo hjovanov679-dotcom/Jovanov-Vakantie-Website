@@ -47,7 +47,7 @@ function enableMobileLayout() {
     newMenu.setAttribute('aria-controls', 'mobile-menu-' + page.id);
 
     const menuIcon = document.createElement('img');
-    menuIcon.src = 'images/hamburger-menu.svg';
+    menuIcon.src = 'hamburger-menu.svg';
     menuIcon.alt = '';
     newMenu.appendChild(menuIcon);
     page.appendChild(newMenu);
