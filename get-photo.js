@@ -155,7 +155,7 @@ function filterFavoritePhotos() {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(favoriteData)
-    };
+    });
     response.then(response => response.json())
             .then(data => {
                 if (requestId != latestActivityRequest) {
