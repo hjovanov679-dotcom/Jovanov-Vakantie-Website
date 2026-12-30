@@ -156,6 +156,35 @@ function showAllPhotos() {
             })
 };
 
+function updateDailyPhotos() {
+    const updateData = {
+        'update': true
+    };
+    const response = fetch("./get-photo.php", {
+        method: 'post',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updateData)
+    });
+    response.then(response => response.json())
+        .then(data => {
+            data.forEach(photo => {
+                const photoElement = document.createElement('div');
+                photoElement.className = 'photo-element';
+                const image = document.createElement('img');
+                const caption = document.createElement('p');
+                caption.textContent = photo.caption || '';
+                image.src = photo.signed_url_thumbnail;
+                photoElement.appendChild(image);
+                photoElement.appendChild(caption);
+                const allPhotosGallery = document.getElementById("all-photos-gallery");
+                allPhotosGallery.appendChild(photoElement);
+                showOriginalPhoto(photo, photoElement);           
+            })
+        })
+}
+
 function showOriginalPhoto(photo, photoElement) {
     photoElement.addEventListener('click', () => {
         const originalUrl = photo.signed_url_original;
@@ -214,3 +243,7 @@ function showOriginalPhoto(photo, photoElement) {
         originalPhotoContainer.appendChild(favoriteButton);
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateDailyPhotos();
+});
