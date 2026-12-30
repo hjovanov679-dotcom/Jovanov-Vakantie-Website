@@ -4,6 +4,7 @@ const seasonSelect = document.getElementById("season-select");
 const activitySearch = document.getElementById("activity-search");
 const locationSearch = document.getElementById("location-search");
 const allPhotosButton = document.getElementById("all-photos-link");
+let latestActivityRequest = 0;
 
 const originalPhotoContainer = document.createElement('div');
 originalPhotoContainer.id = 'original-photo-container';
