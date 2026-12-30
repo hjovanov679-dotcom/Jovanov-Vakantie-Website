@@ -113,14 +113,14 @@ function getFavoritePhotos() {
     $dsn = "pgsql:host=$db_host;port=$db_port;dbname=$db_name;user=$db_user;password=$db_password";
     try {
         $db = new PDO($dsn, $db_user, $db_password);
-        $favoriteQuery = $db->query(SELECT * FROM photos WHERE favorite = true);
+        $favoriteQuery = $db->query("SELECT * FROM photos WHERE favorite = true");
         $photos = $favoriteQuery->fetchAll(PDO::FETCH_ASSOC);
-    } catch {
+    } catch (PDOException $e) {
         throw new Exception('Failed to connect to the database: ' . $e->getMessage());
     }
     foreach($photos as $photo) {
-        $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original'];
-        $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail'];
+        $photo['signed_url_original'] = generateSignedUrl($photo['file_path_original']);
+        $photo['signed_url_thumbnail'] = generateSignedUrl($photo['file_path_thumbnail']);
     }
     return $photos;
 }
