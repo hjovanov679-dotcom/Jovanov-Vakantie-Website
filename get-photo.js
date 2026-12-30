@@ -195,7 +195,7 @@ function updateDailyPhotos() {
                 image.src = photo.signed_url_thumbnail;
                 photoElement.appendChild(image);
                 photoElement.appendChild(caption);
-                const allPhotosGallery = document.getElementById("all-photos-gallery");
+                const allPhotosGallery = document.getElementById("photo-gallery-recommended");
                 allPhotosGallery.appendChild(photoElement);
                 showOriginalPhoto(photo, photoElement);           
             })
