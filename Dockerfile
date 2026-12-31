@@ -19,7 +19,7 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf
 
 WORKDIR /var/www/html
-COPY index.html style.css add-photo.js get-photo.js add-photo.php get-photo.php edit-photo.php ./
+COPY index.html style.css add-photo.js get-photo.js add-photo.php get-photo.php edit-photo.php hero.JPG hamburger-menu.svg ./
 
 EXPOSE 10000
 CMD ["apache2-foreground"]
